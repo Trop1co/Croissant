@@ -1,0 +1,22 @@
+{% extends 'main/base.html' %}
+{% load static %}
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+    <h1>{{ product.name }}</h1>
+    <div class="product-detail">
+        <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-image">
+        <p>{{ product.description }}</p>
+        <p><strong>Цена:</strong> {{ product.price }} руб.</p>
+    
+        <!-- Кнопка "Добавить в корзину" -->
+        <form method="post" action="{% url 'add_to_cart' product.ProductID %}" class="add-to-cart-form">
+            {% csrf_token %}
+            <button type="submit" class="add-to-cart-btn">Добавить в корзину</button>
+        </form>
+        <!-- Всплывающее уведомление -->
+        <div id="notification" class="notification" style="display:none;">
+            Товар добавлен в корзину!
+        </div>
+    </div>
+{% endblock %}

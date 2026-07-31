@@ -1,0 +1,13 @@
+{% extends 'main/base.html' %}
+{% load static %}
+{% block title %}Профиль - Круассан{% endblock %}
+
+{% block content %}
+<h1>Профиль пользователя</h1>
+    <h2>Добро пожаловать, {{ user.login }}!</h2>
+    <p class="text-left">Email: {{ user.email }}</p>
+    <p class="text-left">Роль: {{ user.role }}</p>
+    <p class="text-left">Дата рождения: {{ user.datebirth }}</p>
+    <p class="text-left">Телефон: {{ user.phoneNumber }}</p>
+    <p class="text-left">Адрес: {{ user.address }}</p>
+{% endblock %}

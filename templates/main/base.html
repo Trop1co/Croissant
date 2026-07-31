@@ -1,0 +1,56 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Круассан - Кулинарный сервис{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="wrapper">
+        <!-- Шапка сайта -->
+        <header>
+            <nav>
+                <ul>
+                    <li><a href="{% url 'home' %}">Главная</a></li>
+                    <li><a href="{% url 'menu' %}">Каталог</a></li>
+                    <li><a href="{% url 'cart' %}">Корзина</a></li>
+                    <li><a href="{% url 'recipes' %}">Рецепты</a></li>
+                    {% if request.user.is_authenticated %}
+                    <div class="profile">
+                        <span class="profile-title" id="profile-menu-btn">Профиль</span>
+                        <ul class="profile-menu" id="profile-menu" style="display: none;">
+                            <li><a href="{% url 'profile' %}">Просмотр профиля</a></li>
+                            <li><a href="{% url 'orders' %}">Мои заказы</a></li>
+                            <li><a href="{% url 'profile_settings' %}">Настройки</a></li>
+                            <li><a href="{% url 'logout' %}">Выход</a></li>
+                        </ul>
+                    </div>
+                    {% else %}
+                    <!-- Пользователь не вошёл -->
+                    <li><a href="{% url 'login' %}">Вход</a></li>
+                    <li><a href="{% url 'register' %}">Регистрация</a></li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Основной контент -->
+        <main>
+            {% block content %}
+            {% endblock %}
+        </main>
+
+        <!-- Подвал сайта -->
+        <footer>
+            <p>&copy; 2024 Круассан</p>
+            <p>Контакты: email@example.com | +7 (123) 456-78-90</p>
+        </footer>
+    </div>
+</body>
+    <script> const csrfToken = '{{ csrf_token }}';</script>
+    <script src="{% static 'js/menu.js' %}"></script>
+    <script src="{% static 'js/cart.js' %}"></script>
+</html>

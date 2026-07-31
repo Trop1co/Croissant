@@ -1,0 +1,87 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+<style>
+/* Контейнер для всех карточек */
+.news-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+/* Отдельная карточка */
+.news-card {
+    width: 300px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    background-color: #fff;
+    transition: transform 0.2s;
+    text-align: center;
+}
+
+.news-card:hover {
+    transform: scale(1.05);
+}
+
+/* Изображение в карточке */
+.news-card-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto;
+}
+
+/* Текст внутри карточки */
+.news-card-text {
+    padding: 15px;
+    text-align: center;
+}
+
+.news-card-text h3 {
+    font-size: 24px;
+    margin: 0 0 10px;
+}
+
+.news-card-text p {
+    font-size: 18px;
+    color: #555;
+    margin: 0;
+}
+</style>
+
+{% block title %}Главная - Круассан{% endblock %}
+{% block content %}
+    <h1>Добро пожаловать в Круассан!</h1>
+    <p style="font-size: 18px">Мы рады предложить вам лучшие рецепты и свежую выпечку.</p>
+
+    <h1>Новости и Акции</h1>
+    <div class="news-cards">
+        <div style="text-align: center">
+            <img src="{% static 'images/news1.png' %}" alt="Новость 1" class="news-card-img">
+            <div class="news-card-text">
+                <h2 style="font-size: 26px">Скидки на сочники!</h2>
+                <p style="font-size: 18px">С 12 по 18 декабря скидки до 50% на сочники. Не пропустите!</p>
+            </div>
+        </div>
+        <div style="text-align: center">
+            <img src="{% static 'images/news2.png' %}" alt="Новость 2" class="news-card-img">
+            <div class="news-card-text">
+                <h2 style="font-size: 26px">Новое меню</h2>
+                <p style="font-size: 18px">Попробуйте наши новые круассаны со сгущенкой!</p>
+            </div>
+        </div>
+        <div style="text-align: center">
+            <img src="{% static 'images/news3.png' %}" alt="Новость 3" class="news-card-img">
+            <div class="news-card-text">
+                <h2 style="font-size: 26px">Праздничная акция</h2>
+                <p style="font-size: 18px">Закажите булочки с корицей со скидкой 20% до конца декабря!</p>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+

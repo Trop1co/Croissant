@@ -1,0 +1,53 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}Мои заказы - Круассан{% endblock %}
+
+{% block content %}
+    <style>
+        .order-list {
+            margin: 20px auto;
+            max-width: 800px;
+        }
+
+        .order-item {
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            background-color: #f9fafb;
+        }
+
+        .order-header {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .order-details {
+            font-size: 14px;
+            color: #4a5568;
+        }
+
+        .order-details span {
+            font-weight: bold;
+        }
+    </style>
+
+    <h1>Мои Заказы</h1>
+    <div class="order-list">
+        {% if orders %}
+            {% for order in orders %}
+                <div class="order-item">
+                    <div class="order-header">Заказ #{{ order.OrderID }} — {{ order.orderDate|date:"d.m.Y" }}</div>
+                    <div class="order-details">
+                        <p>Адрес доставки: <span>{{ order.deliveryAddress }}</span></p>
+                        <p>Статус: <span>{{ order.status }}</span></p>
+                        </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>У вас пока нет заказов.</p>
+        {% endif %}
+    </div>
+{% endblock %}

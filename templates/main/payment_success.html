@@ -1,0 +1,53 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %}Оплата успешно завершена - Круассан{% endblock %}
+
+{% block content %}
+    <style>
+        .success-message {
+            text-align: center;
+            padding: 50px;
+            background-color: #fde098;
+            border: 2px solid #fde098;
+            border-radius: 10px;
+            margin: 50px auto;
+            max-width: 600px;
+            font-size: 24px;
+        }
+
+        .home-btn {
+            display: block;
+            text-align: center;
+            margin: 20px auto;
+            padding: 10px 20px;
+            background-color: #fde098;
+            color: #5e3023;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 18px;
+            width: 200px;
+        }
+
+        .home-btn:hover {
+            background-color: #c08552;
+        }
+        .orders-link {
+            color: #DF9031;
+            text-decoration: none;
+        }
+
+        .orders-link:hover {
+            color: #f3a855;
+            text-decoration: underline;
+        }
+    </style>
+
+    <div class="success-message">
+        <h1>Спасибо за ваш заказ!</h1>
+        <p>Ваш заказ был успешно оформлен и оплачен.</p>
+        <p>Вы можете просмотреть свои заказы на странице <a href="{% url 'orders' %}" class="orders-link">Мои заказы</a>.</p>
+    </div>
+
+    <a href="{% url 'home' %}" class="home-btn">На главную</a>
+{% endblock %}

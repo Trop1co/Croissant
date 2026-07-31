@@ -1,0 +1,52 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+<style>
+  .recipe-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    display: flex; /* Используем Flexbox */
+    flex-wrap: wrap; /* Позволяет элементам переноситься на следующую строку */
+    gap: 20px; /* Отступ между колонками */
+  }
+
+  .recipe-item {
+    flex: 1 1 calc(33.3% - 20px); /* Каждый элемент занимает 50% ширины минус отступ */
+    padding: 10px;
+    border: 1px solid #ddd; /* Легкая рамка для каждого рецепта */
+    border-radius: 5px; /* Скругление углов */
+    background-color: #fff; /* Белый фон для каждого рецепта */
+  }
+
+  h3 {
+    margin: 0 0 10px; /* Отступ для заголовка рецепта */
+  }
+
+  p {
+    margin: 5px 0; /* Отступ для абзацев */
+  }
+</style>
+
+{% block content %}
+  <h1>Рецепты</h1>
+  <div class="recipe-container">
+    {% for recipe in recipes %}
+      <div class="recipe-item">
+        <h3>Рецепт:</h3>
+        <p>
+          {% for product in recipe.products.all %}
+            {{ product.name }}{% if not forloop.last %}, {% endif %}
+          {% endfor %}
+        </p>
+        <p><strong>Ингредиенты:</strong> {{ recipe.ingridients }}</p>
+        <p><strong>Инструкции:</strong> {{ recipe.instructions }}</p>
+      </div>
+    {% empty %}
+      <p>Рецепты отсутствуют.</p>
+    {% endfor %}
+  </div>
+{% endblock %}

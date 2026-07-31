@@ -1,0 +1,344 @@
+/* Общие стили */
+body {
+    background-color: #f3e9dc; /* Мягкий желтый фон */
+    margin: 0;
+    padding: 0;
+    font-family: 'Comfortaa', sans-serif;
+    color: #5e3023; /* Основной цвет текста */
+}
+
+p {
+    text-align: center;
+    color: #5e3023; /* Основной цвет текста */
+}
+
+.text-left {
+    text-align: left;
+}
+
+h1 {
+   color: #5e3023;
+   text-align: center;
+}
+
+h2, h3 {
+    color: #5e3023;
+    text-align: center;
+}
+
+h4, h5, h6 {
+    color: #f3e9dc; /* Цвет заголовков */
+}
+
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* Занимает всю высоту экрана */
+}
+
+/* Стили для шапки сайта */
+header {
+    background-color: #5e3023; /* Оранжевый цвет для шапки */
+    color: white;
+    padding: 15px 0;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+header nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    text-align: center;
+}
+
+header nav ul li {
+    display: inline;
+    margin: 0 20px;
+}
+
+header nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+    transition: color 0.3s;
+}
+
+header nav ul li a:hover {
+    color: #DF9031; /* Мягкий желтый при наведении */
+}
+
+/* Стили для основного контента */
+main {
+    flex: 1;
+    padding: 20px;
+}
+
+.products {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: space-between;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #ffffff;
+    padding: 10px;
+    width: 300px; /* фиксированная ширина для одинаковых карточек */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.card img {
+    width: 100%;
+    height: auto;
+    border-bottom: 1px solid #ccc;
+    margin-bottom: 10px;
+}
+
+.card h3 {
+    text-align: center;
+    font-size: 1.2em;
+}
+
+.card p {
+    text-align: justify;
+}
+
+.details-link {
+    margin-top: 10px;
+    color: #DF9031;
+    text-decoration: none;
+}
+
+.details-link:hover {
+    text-decoration: underline;
+}
+
+.add-to-cart-btn {
+    background-color: #FFD88B;
+    color: #c08552;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 5px;
+    margin-top: 10px;
+    font-size: 18px;
+}
+
+.add-to-cart-btn:hover {
+    background-color: #fde098;
+}
+
+/* Стили для футера */
+footer {
+    background-color: #c08552; /* Темно-коричневый */
+    color: #f3e9dc;
+    padding: 15px 0;
+    text-align: center;
+    font-size: 14px;
+}
+
+footer p {
+    margin: 5px 0;
+    color: #f3e9dc;
+}
+
+.links {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.button {
+    background-color: #5e3023;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 16px;
+    margin: 5px;
+    display: inline-block;
+    transition: background-color 0.3s;
+}
+
+.button:hover {
+    background-color: #c08552;
+}
+
+.product-detail {
+    text-align: center; /* Выравниваем все содержимое по центру */
+    max-width: 800px; /* Ограничиваем максимальную ширину для лучшего отображения */
+    margin: 0 auto; /* Центрируем блок */
+    padding: 20px;
+}
+
+.product-image {
+    width: 700px; /* Задаем размер изображения */
+    height: auto; /* Сохраняем пропорции изображения */
+    margin-bottom: 20px; /* Отступ снизу */
+}
+
+
+/* Стиль для профиля */
+.profile {
+    position: relative;
+    display: inline-block;
+}
+
+/* Стиль заголовка "Профиль" */
+.profile-title {
+    font-family: 'Comfortaa', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: #c08552;
+    cursor: pointer;
+    padding: 15px 25px;
+    background-color: #FFD88B;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.profile-title:hover {
+    background-color: #DF9031;
+}
+
+/* Скрытое меню */
+.profile-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #FFD88B;
+    border: 1px solid #ccc;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 0;
+    min-width: 250px; /* Минимальная ширина меню */
+    max-width: 400px; /* Максимальная ширина меню */
+    z-index: 100;
+    border-radius: 5px;
+}
+
+/* Меню при клике (класс "show" добавляется) */
+.profile-menu.show {
+    display: block;
+}
+
+/* Элементы меню */
+.profile-menu li {
+    padding: 8px 10px;
+    font-size: 16px;
+    width: 80%; /* Элементы меню будут занимать всю ширину контейнера */
+    box-sizing: border-box; /* Чтобы padding не выходил за пределы контейнера */
+}
+
+/* Ссылки в меню */
+.profile-menu li a {
+    color: #825B2D;
+    text-decoration: none;
+    display: block; /* Делает ссылку блочным элементом */
+    width: 95%; /* Ссылки занимают всю ширину блока */
+    padding: 5px; /* Добавляем отступы для кликабельных областей */
+    transition: color 0.3s ease;
+    border-radius: 3px; /* Добавляем скругление углов */
+}
+
+.profile-menu li a:hover {
+    color: #DF9031;
+    background-color: #f3e9dc; /* Цвет фона при наведении */
+}
+
+/* Скрытое меню */
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #FFD88B;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 10px 0;
+    border-radius: 5px;
+    z-index: 10;
+    list-style: none;
+}
+
+.dropdown-menu li {
+    margin: 0;
+    padding: 0;
+}
+
+.dropdown-menu li a {
+    color: #825B2D;
+    padding: 10px 20px;
+    display: block;
+    text-decoration: none;
+}
+
+.dropdown-menu li a:hover {
+    background-color: #c08552;
+    color: #ffd88b;
+}
+
+/* Активное меню */
+.dropdown-menu.active {
+    display: block;
+}
+
+/* Стили для форм */
+form {
+    font-size: 18px;
+    background-color: #FFD88B;
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 600px;
+    margin: 20px auto;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+/* Стили для всплывающего уведомления */
+.notification {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #FFD88B;
+    color: #5e3023;
+    padding: 15px;
+    border-radius: 5px;
+    z-index: 1000;
+    font-size: 16px;
+    display: none;
+}
+
+.notification.show {
+    display: block;
+    opacity: 1;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #825B2D;
+}
+
+input[type="text"],
+input[type="email"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #DF9031;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+

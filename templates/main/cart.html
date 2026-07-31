@@ -1,0 +1,160 @@
+{% extends 'main/base.html' %}
+{% load static %}
+{% block content %}
+    <style>
+        .cart-item {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          margin-bottom: 10px;
+          padding: 5px;
+          border-bottom: 1px solid #ccc;
+        }
+        .cart-item img {
+          max-width: 125px;
+          max-height: 125px;
+          margin-right: 10px;
+        }
+        .cart-item-details {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          font-size: 20px;
+        }
+        .cart-item-buttons {
+          display: flex;
+          gap: 10px;
+          margin-left: 10px;
+        }
+        .cart-item-buttons form {
+          margin: 0;
+        }
+        .cart-item-buttons button {
+          font-size: 18px;
+          padding: 8px 16px;
+          cursor: pointer;
+          background-color: #FFD88B;
+          border: 1px solid #FFD88B;
+          border-radius: 8px;
+        }
+        .cart-item-buttons button:hover {
+          background-color: #fde098;
+        }
+        .cart-item-quantity {
+          font-size: 20px;
+          margin-left: 100px;
+          display: flex; /* Используем flex для выравнивания */
+          width: 100px; /* Установите фиксированную ширину, если необходимо */
+        }
+        .cart-list {
+        background-color: white;
+        border: 1px solid #d9d9d9;
+        border-radius: 8px;
+        }
+
+        .add-to-cart-btn {
+        background-color: #FFD88B;
+        color: #c08552;
+        border: none;
+        padding: 10px 20px;
+        cursor: pointer;
+        border-radius: 5px;
+        margin-top: 10px;
+        font-size: 18px;
+        }
+
+        .add-to-cart-btn:hover {
+        background-color: #fde098;
+        }
+        
+        .checkout-btn {
+        background-color: #FFD88B;
+        color: #c08552;
+        border: none;
+        padding: 10px 20px;
+        cursor: pointer;
+        border-radius: 5px;
+        margin-top: 10px;
+        font-size: 18px;
+        }
+
+        .checkout-btn:hover {
+        background-color: #fde098;
+        }
+        
+        .checkout-container {
+          display: flex;
+          justify-content: flex-end; /* Выравнивание по правому краю */
+          margin-top: 20px; /* Отступ сверху для отделения от других элементов */
+        }
+        
+  </style>
+    <h1>Корзина (<span id="cart-count">{{ cart_count }}</span>)</h1>
+    {% if user.is_authenticated %}
+    <h3>Товары в вашей корзине:</h3>
+    <ul class="cart-list">
+      {% for item in cart_items %}
+        <li class="cart-item">
+          <div class="cart-item-details">
+            <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+            <span>{{ item.product.name }} - {{ item.product.price }} руб.</span>
+          </div>
+          <div class="cart-item-quantity">
+            <span>Количество: </span><span> {{ item.quantity }}</span>
+          </div>
+          <div class="cart-item-buttons">
+            <form method="post" action="{% url 'update_cart' item.product_id 'increase' %}" class="add-to-cart-form">
+              {% csrf_token %}
+                <button style="color: #5e3023;">Добавить</button>
+            </form>
+            <form method="post" action="{% url 'update_cart' item.product_id 'decrease' %}" class="add-to-cart-form">
+              {% csrf_token %}
+              <button style="color: #5e3023;">Убрать</button>
+            </form>
+            <form method="post" action="{% url 'update_cart' item.product_id 'remove' %}" class="add-to-cart-form">
+              {% csrf_token %}
+              <button style="color: #5e3023;">Удалить</button>
+            </form>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+    <p><strong>Общая сумма:</strong> {{ total_amount }} руб.</p>
+  {% else %}
+    <h3>Ваши товары в корзине:</h3>
+    <ul>
+      {% for item in cart_items %}
+        <li class="cart-item">
+          <div class="cart-item-details">
+            <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+            <span>{{ item.product.name }} - {{ item.product.price }} руб.</span>
+          </div>
+          <div class="cart-item-quantity">
+            <span>Количество: </span><span> {{ item.quantity }}</span>
+          </div>
+          <div class="cart-item-buttons">
+            <form method="post" action="{% url 'update_cart' item.product_id 'increase' %}" class="add-to-cart-form">
+              {% csrf_token %}
+              <button class="add-to-cart-btn">Добавить</button>
+            </form>
+            <form method="post" action="{% url 'update_cart' item.product_id 'decrease' %}" class="add-to-cart-form">
+              {% csrf_token %}
+              <button class="add-to-cart-btn">Убрать</button>
+            </form>
+            <form method="post" action="{% url 'update_cart' item.product_id 'remove' %}" class="add-to-cart-form">
+              {% csrf_token %}
+              <button class="add-to-cart-btn">Удалить</button>
+            </form>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+    <p><strong>Общая сумма:</strong> {{ total_amount }} руб.</p>
+  {% endif %}
+    <div class="checkout-container">
+        <form method="post" action="{% url 'create_order' %}">
+          {% csrf_token %}
+          <button class="checkout-btn">Перейти к оформлению заказа</button>
+        </form>
+    </div>
+{% endblock %}

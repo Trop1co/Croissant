@@ -1,0 +1,42 @@
+{% extends 'main/base.html' %}
+{% load static %}
+{% load custom_filters %}
+{% block title %}Меню{% endblock %}
+
+{% block content %}
+    <h1>Наше меню</h1>
+    <div class="products">
+        {% for product in products %}
+        <div class="card">
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" style="max-width: 100%; height: auto;">
+            <h3>{{ product.name }}</h3>
+            <p>{{ product.description|truncatewords:20 }}</p>
+             <p><strong>Цена:</strong>
+                {% if product.promotion_set.exists %}
+                    {% with discount=product.promotion_set.first.discount %}
+                        <span style="text-decoration: line-through; color: red;">{{ product.price|floatformat:2 }} руб.</span>
+                        <span style="font-weight: bold; color: green;">
+                            {{ product.price|apply_discount:discount|floatformat:2 }} руб.
+                        </span>
+                    {% endwith %}
+                {% else %}
+                    <span>{{ product.price|floatformat:2 }} руб.</span>
+                {% endif %}
+             </p>
+            <!-- Ссылка "Подробнее" -->
+            <a href="{% url 'product_detail' product_id=product.ProductID %}" style="color: #DF9031;">Подробнее</a>
+            <!-- Кнопка "Добавить в корзину" -->
+            <form method="post" action="{% url 'add_to_cart' product.ProductID %}" class="add-to-cart-form">
+                {% csrf_token %}
+                <button class="add-to-cart-btn" data-product-id="{{ product.ProductID }}">
+                    Добавить в корзину
+                </button>
+            </form>
+        </div>
+            <!-- Всплывающее уведомление -->
+        <div id="notification" class="notification" style="display:none;">
+            Товар добавлен в корзину!
+        </div>
+        {% endfor %}
+    </div>
+{% endblock %}

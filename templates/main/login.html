@@ -1,0 +1,62 @@
+{% extends 'main/base.html' %}
+{% load static %}
+{% block title %}Вход{% endblock %}
+{% block content %}
+    <style>
+        .login-link {
+            color: #DF9031;
+            text-decoration: none;
+        }
+
+        .login-link:hover {
+            color: #f3a855;
+            text-decoration: underline;
+        }
+        
+        .submit-btn {
+            background-color: #FFD88B;
+            color: #c08552;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-size: 18px;
+        }
+
+        .submit-btn:hover {
+            background-color: #fde098;
+        }
+        .notification {
+            color: #5e3023; /* Цвет текста для уведомления об ошибке */
+            margin-bottom: 20px; /* Отступ снизу для уведомления */
+            display: {% if error_message %} block {% else %} none {% endif %}; /* Убедимся, что блок видим только при наличии ошибки */
+        }
+    </style>    
+
+    <h2>Вход в аккаунт</h2>
+    <div id="notification" class="notification">
+        {% if error_message %}
+            {{ error_message }}
+            <script>
+                // Функция для перенаправления через 3 секунды
+                setTimeout(function() {
+                    window.location.href = "{% url 'login' %}"; // Замените 'login' на имя вашего URL для страницы входа
+                }, 3000);
+            </script>
+        {% endif %}
+    </div>
+    
+    <form id="loginForm" method="post">
+        {% csrf_token %}
+        <label for="login">Имя пользователя:</label>
+        <input type="text" id="login" name="login" required>
+        
+        <label for="password">Пароль:</label>
+        <input type="password" id="password" name="password" required>
+        
+        <button class="submit-btn">Войти</button>
+    </form>
+    
+    <p>Нет аккаунта? <a href="{% url 'register' %}" class="login-link">Зарегистрируйтесь</a>.</p>
+{% endblock %}
