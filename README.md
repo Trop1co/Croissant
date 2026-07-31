@@ -60,7 +60,3 @@ requirements.txt
 - User accounts
 - Recipes
 - Admin panel
-
-## Автор
-
-Даниил
